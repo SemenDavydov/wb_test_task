@@ -34,23 +34,3 @@
 Если видишь `DNS error` при запросе к WB — это не токены и не код, а сетевой доступ из Apps Script.
 Запусти функцию `runNetworkDiag()` и посмотри логи.
 
-## Python-прокси (обход DNS WB из Apps Script)
-
-Если WB домены не резолвятся в GAS или нужно вынести запросы наружу, подними прокси из `python-proxy/` и укажи его в `getConfig_()` как `wbProxyUrl`.
-
-### Локальный запуск
-
-```powershell
-cd python-proxy
-py -3 -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-.\.venv\Scripts\python app.py
-```
-
-Проверка:
-- `GET http://127.0.0.1:8000/health`
-
-Дальше задеплой (любой хостинг) и поставь в `gas/Code.js`:
-- `wbProxyUrl: 'https://<твое-имя-домена>/wb/stocks'`
-
-
